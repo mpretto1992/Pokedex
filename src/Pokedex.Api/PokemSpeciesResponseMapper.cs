@@ -2,6 +2,8 @@ namespace Pokedex.Api;
 
 public class PokemonSpeciesResponseMapper : IResponseMapper<PokemonSpeciesResponse, PokemonResponse>
 {
+    private const string LanguageName = "en";
+    
     public PokemonResponse MapFrom(PokemonSpeciesResponse pokemonSpeciesResponse)
     {
         return new PokemonResponse(
@@ -11,9 +13,9 @@ public class PokemonSpeciesResponseMapper : IResponseMapper<PokemonSpeciesRespon
             isLegendary: pokemonSpeciesResponse.IsLegendary);
     }
 
-    private string GetDescription(List<FlavorTextEntry> flavorTextEntries)
+    private static string GetDescription(List<FlavorTextEntry> flavorTextEntries)
     {
-        var englishEntry = flavorTextEntries.FirstOrDefault(flavorText => flavorText.Language.Name == "en");
+        var englishEntry = flavorTextEntries.FirstOrDefault(flavorText => flavorText.Language.Name == LanguageName);
         
         return englishEntry != null 
             ? englishEntry.FlavorText 
