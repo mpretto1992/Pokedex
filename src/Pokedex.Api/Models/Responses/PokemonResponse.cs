@@ -1,4 +1,4 @@
-namespace Pokedex.Api;
+namespace Pokedex.Api.Models.Responses;
 
 public class PokemonResponse
 {

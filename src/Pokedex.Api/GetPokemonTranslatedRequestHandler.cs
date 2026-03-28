@@ -1,3 +1,6 @@
+using Pokedex.Api.Models.Requests;
+using Pokedex.Api.Models.Responses;
+
 namespace Pokedex.Api;
 
 public class GetPokemonTranslatedRequestHandler : IRequestHandler<string, PokemonTranslateResponse>

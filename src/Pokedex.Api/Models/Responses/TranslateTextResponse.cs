@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace Pokedex.Api;
+namespace Pokedex.Api.Models.Responses;
 
 public class TranslateTextResponse
 {

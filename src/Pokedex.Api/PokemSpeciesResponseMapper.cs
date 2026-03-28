@@ -1,3 +1,5 @@
+using Pokedex.Api.Models.Responses;
+
 namespace Pokedex.Api;
 
 public class PokemonSpeciesResponseMapper : IResponseMapper<PokemonSpeciesResponse, PokemonResponse>

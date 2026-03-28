@@ -1,3 +1,5 @@
+using Pokedex.Api.Models.Responses;
+
 namespace Pokedex.Api;
 
 public class GetPokemonRequestHandler : IRequestHandler<string, PokemonResponse>

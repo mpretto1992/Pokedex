@@ -2,6 +2,8 @@ using System.Net;
 using System.Net.Http.Json;
 using Moq;
 using Pokedex.Api;
+using Pokedex.Api.Models.Requests;
+using Pokedex.Api.Models.Responses;
 
 namespace Pokedex.Tests;
 

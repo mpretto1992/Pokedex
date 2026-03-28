@@ -1,7 +1,6 @@
-namespace Pokedex.Api;
-
-using System.Collections.Generic;
 using System.Text.Json.Serialization;
+
+namespace Pokedex.Api.Models.Responses;
 
 public class PokemonSpeciesResponse
 {
