@@ -1,4 +1,5 @@
 ﻿using Pokedex.Api;
+using Pokedex.Api.Mappers;
 using Pokedex.Api.Models.Responses;
 
 namespace Pokedex.Tests;

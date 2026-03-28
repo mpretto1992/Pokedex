@@ -1,4 +1,4 @@
-namespace Pokedex.Api;
+namespace Pokedex.Api.Mappers;
 
 public interface IResponseMapper<TSource, TDestination>
 {

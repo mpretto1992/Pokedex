@@ -1,4 +1,4 @@
-namespace Pokedex.Api;
+namespace Pokedex.Api.Handlers;
 
 public interface IRequestHandler<in TRequest, TResponse>
 {

@@ -1,7 +1,7 @@
 using Pokedex.Api.Models.Requests;
 using Pokedex.Api.Models.Responses;
 
-namespace Pokedex.Api;
+namespace Pokedex.Api.Handlers;
 
 public class GetPokemonTranslatedRequestHandler : IRequestHandler<string, PokemonTranslateResponse>
 {

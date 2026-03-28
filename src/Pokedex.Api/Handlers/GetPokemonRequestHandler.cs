@@ -1,6 +1,7 @@
+using Pokedex.Api.Mappers;
 using Pokedex.Api.Models.Responses;
 
-namespace Pokedex.Api;
+namespace Pokedex.Api.Handlers;
 
 public class GetPokemonRequestHandler : IRequestHandler<string, PokemonResponse>
 {
