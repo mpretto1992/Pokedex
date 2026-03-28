@@ -1,4 +1,5 @@
 using Pokedex.Api.Clients;
+using Pokedex.Api.Extensions;
 using Pokedex.Api.Models.Requests;
 using Pokedex.Api.Models.Responses;
 
@@ -31,7 +32,7 @@ public class GetPokemonTranslatedRequestHandler : IRequestHandler<string, Pokemo
                 var pokemonResponse = pokemonResponseResult.Success;
                 var translateTextRequest = new TranslateTextRequest() { Text = pokemonResponse.Description };
 
-                var apiResponse = pokemonResponse.Habitat == "cave" || pokemonResponse.IsLegendary
+                var apiResponse = pokemonResponse.HabitatIsCave() || pokemonResponse.IsLegendary
                     ? await _httpClient.PostAsync(_apiEndpoints.Yoda, translateTextRequest)
                     : await _httpClient.PostAsync(_apiEndpoints.Shakespeare, translateTextRequest);
 
