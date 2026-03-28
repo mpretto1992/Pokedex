@@ -1,3 +1,4 @@
+using Pokedex.Api.Clients;
 using Pokedex.Api.Models.Requests;
 using Pokedex.Api.Models.Responses;
 

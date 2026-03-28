@@ -3,6 +3,7 @@ using System.Net.Http.Json;
 using Moq;
 using Pokedex.Api;
 using Bogus;
+using Pokedex.Api.Clients;
 using Pokedex.Api.Handlers;
 using Pokedex.Api.Mappers;
 using Pokedex.Api.Models.Responses;

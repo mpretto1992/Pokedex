@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Pokedex.Api;
+using Pokedex.Api.Clients;
 using Pokedex.Api.Handlers;
 using Pokedex.Api.Mappers;
 using Pokedex.Api.Models.Responses;

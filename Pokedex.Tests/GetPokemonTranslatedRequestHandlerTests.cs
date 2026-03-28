@@ -2,6 +2,7 @@ using System.Net;
 using System.Net.Http.Json;
 using Moq;
 using Pokedex.Api;
+using Pokedex.Api.Clients;
 using Pokedex.Api.Handlers;
 using Pokedex.Api.Models.Requests;
 using Pokedex.Api.Models.Responses;

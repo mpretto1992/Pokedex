@@ -1,6 +1,6 @@
 using System.Net.Http.Json;
 
-namespace Pokedex.Api;
+namespace Pokedex.Api.Clients;
 
 public class PokemonApiClient : IHttpClient
 {

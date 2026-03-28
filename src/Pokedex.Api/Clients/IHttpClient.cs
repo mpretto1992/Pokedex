@@ -1,4 +1,4 @@
-namespace Pokedex.Api;
+namespace Pokedex.Api.Clients;
 
 public interface IHttpClient: IDisposable
 {
