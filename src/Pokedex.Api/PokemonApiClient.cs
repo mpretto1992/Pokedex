@@ -5,22 +5,25 @@ namespace Pokedex.Api;
 public class PokemonApiClient : IHttpClient
 {
     private readonly HttpClient _httpClient;
-    private readonly ApiEndpoints _apiEndpoints;
     
-    public PokemonApiClient(ApiEndpoints  apiEndpoints)
+    public PokemonApiClient()
     {
         _httpClient = new HttpClient();
-        _apiEndpoints = apiEndpoints;
     }
     
-    public Task<HttpResponseMessage> GetAsync(string request)
+    public Task<HttpResponseMessage> GetAsync(string url, string content)
     {
-        return _httpClient.GetAsync($"{_apiEndpoints.PokemonSpecies}/{request}");
+        return _httpClient.GetAsync($"{url}/{content}");
     }
 
     public async Task<T> GetContentFromResponseAsync<T>(HttpResponseMessage httpResponseMessage)
     {
         return (T)(await httpResponseMessage.Content.ReadFromJsonAsync(typeof(T)));
+    }
+
+    public Task<HttpResponseMessage> PostAsync<T>(string url, T content)
+    {
+        return _httpClient.PostAsJsonAsync(url, content);
     }
 
     public void Dispose()

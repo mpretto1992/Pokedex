@@ -19,6 +19,7 @@ services.AddSingleton(apiEndpoints);
 services.AddSingleton<IHttpClient, PokemonApiClient>();
 services.AddSingleton<IResponseMapper<PokemonSpeciesResponse, PokemonResponse>, PokemonSpeciesResponseMapper>();
 services.AddSingleton<IRequestHandler<string, PokemonResponse>, GetPokemonRequestHandler>();
+services.AddSingleton<IRequestHandler<string, PokemonTranslateResponse>, GetPokemonTranslatedRequestHandler>();
 
 var app = builder.Build();
 
@@ -30,6 +31,19 @@ app.MapGet("/pokemon/{pokemonName}",
         var result = await requestHandler.HandleAsync(pokemonName);
         
         if(result.IsSuccessful)
+            return Results.Ok(result.Success);
+
+        return result.IsAnException
+            ? Results.InternalServerError(result.Error)
+            : Results.NotFound(result.Error);
+    });
+
+app.MapGet("/pokemon/translated/{pokemonName}",
+    async (string pokemonName, IRequestHandler<string, PokemonTranslateResponse> requestHandler) =>
+    {
+        var result = await requestHandler.HandleAsync(pokemonName);
+
+        if (result.IsSuccessful)
             return Results.Ok(result.Success);
 
         return result.IsAnException

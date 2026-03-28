@@ -1,18 +1,18 @@
-using System.Net.Http.Json;
-using Pokedex.Api;
-
 namespace Pokedex.Api;
 
 public class GetPokemonRequestHandler : IRequestHandler<string, PokemonResponse>
 {
     private readonly IHttpClient _httpClient;
+    private readonly ApiEndpoints _apiEndpoints;
     private readonly IResponseMapper<PokemonSpeciesResponse, PokemonResponse> _pokemonSpeciesResponseMapper;
 
     public GetPokemonRequestHandler(
         IHttpClient httpClient,
+        ApiEndpoints apiEndpoints,
         IResponseMapper<PokemonSpeciesResponse, PokemonResponse> pokemonSpeciesResponseMapper)
     {
         _httpClient = httpClient;
+        _apiEndpoints = apiEndpoints;
         _pokemonSpeciesResponseMapper = pokemonSpeciesResponseMapper;
     }
 
@@ -20,7 +20,7 @@ public class GetPokemonRequestHandler : IRequestHandler<string, PokemonResponse>
     {
         try
         {
-            var apiResponse = await _httpClient.GetAsync(request);
+            var apiResponse = await _httpClient.GetAsync(_apiEndpoints.PokemonSpecies,request);
 
             if (apiResponse.IsSuccessStatusCode)
             {
