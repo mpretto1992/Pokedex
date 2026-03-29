@@ -15,6 +15,9 @@ services.AddPokemonServices(configuration);
 
 var app = builder.Build();
 
+// to be sure set the default url
+app.Urls.Add("http://localhost:5000");
+
 app.MapGet("/health", () => HttpStatusCode.OK);
 
 app.MapGroup("/pokemon/")
